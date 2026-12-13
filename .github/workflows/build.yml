@@ -2,6 +2,8 @@ name: Build APK
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +18,18 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle assembleRelease --no-daemon
+      # The APK goes to the "latest" release (Releases don't use the Actions storage quota)
+      - name: Publish APK to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/*.apk Tint.apk
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Tint (latest build)" --notes "Newest Tint APK. Download Tint.apk below."
+          gh release upload latest Tint.apk --clobber
+          gh release edit latest --notes "Newest Tint APK: $(git log -1 --pretty=%s). Download Tint.apk below."
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: Tint-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: Tint.apk
+          retention-days: 3
