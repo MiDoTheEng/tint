@@ -1,35 +1,29 @@
-name: Build APK
-on:
-  push:
-  workflow_dispatch:
+name: Test
+on: push
 permissions:
   contents: write
 jobs:
-  build:
+  t:
+    if: "!contains(github.event.head_commit.message, 'shots')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o tint-src.zip
+      - run: unzip -qo tint-src.zip -d app-src
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
+        with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '8.9'}
+      - run: mkdir -p shots; cd app-src && gradle assembleRelease --no-daemon 2>&1 | tee ../shots/build.txt; exit ${PIPESTATUS[0]}
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
         with:
-          gradle-version: '8.9'
-      - run: gradle assembleRelease --no-daemon
-      # The APK goes to the "latest" release (Releases don't use the Actions storage quota)
-      - name: Publish APK to the latest release
-        env:
-          GH_TOKEN: ${{ github.token }}
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: adb install app-src/app/build/outputs/apk/release/app-release.apk && python3 ci/ui.py 2>&1 | tee shots/log.txt
+      - if: always()
         run: |
-          cp app/build/outputs/apk/release/*.apk Tint.apk
-          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Tint (latest build)" --notes "Newest Tint APK. Download Tint.apk below."
-          gh release upload latest Tint.apk --clobber
-          gh release edit latest --notes "Newest Tint APK: $(git log -1 --pretty=%s). Download Tint.apk below."
-      - uses: actions/upload-artifact@v4
-        continue-on-error: true
-        with:
-          name: Tint-apk
-          path: Tint.apk
-          retention-days: 3
+          rm -f shots/build.full; git config user.name ci; git config user.email ci@users.noreply.github.com
+          git add shots; git commit -qm "shots [skip ci]"; git push origin HEAD:test-23
