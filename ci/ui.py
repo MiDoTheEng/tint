@@ -1,3 +1,5 @@
+import atexit
+atexit.register(lambda: os.system('adb logcat -d -b crash | tail -60'))
 import subprocess,re,time,os
 os.makedirs('shots',exist_ok=True)
 def sh(c): return subprocess.run('adb shell '+c,shell=True,capture_output=True,text=True).stdout
@@ -18,7 +20,10 @@ def shot(n):
     global i; i+=1
     os.system(f'adb exec-out screencap -p > shots/{i:02d}_{n}.png')
 sh('settings put system screen_off_timeout 1800000')
-sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(8); shot('start')
+sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(25)
+print(sh('pidof app.tint.filters'))
+os.system('adb logcat -d -b crash,main | grep -iE "tint|AndroidRuntime|FATAL|lowmem|Force" | tail -60')
+sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(5); shot('start')
 print([n[0] for n in nodes()])
 tap('Canvas') ; shot('canvas'); tap('Create'); time.sleep(3); shot('editor')
 tap('Text'); time.sleep(2); shot('writer')
