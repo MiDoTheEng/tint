@@ -22,10 +22,9 @@ def shot(n):
 sh('settings put system screen_off_timeout 1800000')
 sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(25)
 print(sh('pidof app.tint.filters'))
-os.system('adb logcat -d -b crash,main | grep -iE "tint|AndroidRuntime|FATAL|lowmem|Force" | tail -60')
 sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(5); shot('start')
 print([n[0] for n in nodes()])
-tap('Canvas') ; shot('canvas'); tap('Create'); time.sleep(3); shot('editor')
+tap('Canvas') ; shot('canvas'); sh('input swipe 540 1900 540 500 200'); time.sleep(2); tap('Create canvas'); time.sleep(3); shot('editor')
 tap('Text'); time.sleep(2); shot('writer')
 line='This%sis%sa%slong%spiece%sof%swriting%sline%s'
 for k in range(1,31):
