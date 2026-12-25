@@ -1,0 +1,9 @@
+['', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Fri, Dec 25', '', 'Gmail', 'Photos', 'YouTube', '', '', '', '', 'Phone', 'Messages', 'Chrome', 'Tint', '', '', '', '', '', '']
+MISSING Canvas ['', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Fri, Dec 25', '', 'Gmail', 'Photos', 'YouTube', '', '', '', '', 'Phone', 'Messages', 'Chrome', 'Tint', '', '', '', '', '', '']
+MISSING Create ['', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Fri, Dec 25', '', 'Gmail', 'Photos', 'YouTube', '', '', '', '', 'Phone', 'Messages', 'Chrome', 'Tint', '', '', '', '', '', '']
+MISSING Text ['', '', '', '', '', '', '', '', '', '', '', '', '', '', 'Fri, Dec 25', '', 'Gmail', 'Photos', 'YouTube', '', '', '', '', 'Phone', 'Messages', 'Chrome', 'Tint', '', '', '', '', '', '']
+Traceback (most recent call last):
+  File "/home/runner/work/tint/tint/ci/ui.py", line 29, in <module>
+    e=[n for n in nodes() if 'EditText' in n[1]][0]; print(e[1:])
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
