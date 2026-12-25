@@ -8,7 +8,7 @@ def nodes():
     return out
 def tap(t):
     for _ in range(3):
-        for n in nodes():
+        for n in sorted(nodes(),key=lambda n:n[0]!=t):
             if t in n[0]:
                 sh(f'input tap {(n[2]+n[4])//2} {(n[3]+n[5])//2}'); time.sleep(1.5); return True
         time.sleep(1)
@@ -20,7 +20,7 @@ def shot(n):
 sh('settings put system screen_off_timeout 1800000')
 sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(8); shot('start')
 print([n[0] for n in nodes()])
-tap('canvas') ; shot('canvas'); tap('Create'); time.sleep(3); shot('editor')
+tap('Canvas') ; shot('canvas'); tap('Create'); time.sleep(3); shot('editor')
 tap('Text'); time.sleep(2); shot('writer')
 line='This%sis%sa%slong%spiece%sof%swriting%sline%s'
 for k in range(1,31):
