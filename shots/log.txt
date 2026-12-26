@@ -1,4 +1,0 @@
-2755
-
-['', '', '', '', '', '', '', '', 'TINT', '', 'Make it', 'beautiful.', 'Filters, text and cut-outs. Start with a photo, a canvas or a lock screen.', '', '', '', '', '', 'Photo', 'From your gallery', '', '', '', '', 'Canvas', 'Any colour or clear', '', '', '', '', 'Lock screen', 'Exact screen size', '', '✦', '', 'Edit with AI', 'Give it a photo — it fixes light, colour and detail for you', '', '', 'Recent', '', '', 'Hold one to delete', '', 'Your edits will show up here', '', '', 'TINT', '', '', '✦ AI', 'New', 'Save', '', '', '', '', '', '', 'Hold to compare', '＋   Open a photo', '', 'Filters', 'Text', 'Add', 'Cut', 'Draw', '', '', '', '', 'ORIGINAL', '', '100', '', '', '', 'All', '★ Favorites', 'Pro Filters', 'Neon', 'Sparkle', 'Film', '', '', '', '', 'ORIGINAL', '', '', '✦ AI FIX', '', '', 'AJWAA · أجواء', '', '', 'CLEAN PRO', '', '', 'PORTRAIT', '', '']
-('android.widget.EditText', 32, 255, 1048, 1376)
