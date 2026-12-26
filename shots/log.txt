@@ -1,0 +1,11 @@
+ci/photo.jpg: 1 file pushed, 0 skipped. 12.9 MB/s (617292 bytes in 0.046s)
+/sdcard/Pictures/Tint/TINT_20261226_045359.jpg: 1 file pulled, 0 skipped. 146.9 MB/s (481840 bytes in 0.003s)
+2856
+
+['', '', '', '', '', '', '', '', 'TINT', '', 'Make it', 'beautiful.', 'Filters, text and cut-outs. Start with a photo, a canvas or a lock screen.', '', '', '', '', '', 'Photo', 'From your gallery', '', '', '', '', 'Canvas', 'Any colour or clear', '', '', '', '', 'Lock screen', 'Exact screen size', '', '✦', '', 'Edit with AI', 'Give it a photo — it fixes light, colour and detail for you', '', '', 'Recent', '', '', 'Hold one to delete', '', 'Your edits will show up here', '', '', 'TINT', '', '', '✦ AI', 'New', 'Save', '', '', '', '', '', '', 'Hold to compare', '＋   Open a photo', '', 'Filters', 'Crop', 'Text', 'Add', 'Cutout', 'Draw', '', '', '', '', 'ORIGINAL', '', '100', '', '', '', 'All', '★ Favorites', 'Pro Filters', 'Neon', 'Sparkle', 'Film', '', '', '', '', 'ORIGINAL', '', '', '✦ AI FIX', '', '', 'AJWAA · أجواء', '', '', 'CLEAN PRO', '', '', 'PORTRAIT', '', '']
+Row: 0 _id=1000000019, _display_name=photo.jpg
+
+Starting: Intent { act=android.intent.action.EDIT dat=content://media/... typ=image/jpeg flg=0x1 cmp=app.tint.filters/app.tint.MainActivity }
+
+['', '', '', '', '', '', 'TINT', '', '', '✦ AI', 'New', 'Save', '', '', '', '', '', 'Drag · twist · pinch', '', 'Filters', 'Crop', 'Text', 'Add', 'Cutout', 'Draw', '', '', '', '', '', '✂  Remove background', '&#128396;  Erase / Restore', '↺  Reset']
+['/sdcard/Pictures/Tint/TINT_20261226_045359.jpg']
