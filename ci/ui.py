@@ -22,6 +22,7 @@ def shot(n):
 sh('settings put system screen_off_timeout 1800000')
 sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(25)
 print(sh('pidof app.tint.filters'))
+if any('responding' in n[0] for n in nodes()): tap('Wait'); time.sleep(10)
 sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(5); shot('start')
 print([n[0] for n in nodes()])
 tap('Canvas') ; shot('canvas'); [sh('input swipe 540 1900 540 500 150') for _ in range(5)]; time.sleep(2); tap('Create canvas'); time.sleep(3); shot('editor')
