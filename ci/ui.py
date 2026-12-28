@@ -30,10 +30,34 @@ sh('content call --method scan_file --uri content://media --arg /sdcard/Pictures
 q=sh('content query --uri content://media/external/images/media --projection _id:_display_name'); print(q)
 id=re.findall(r'_id=(\d+)',q)[-1]
 print(sh(f'am start -a android.intent.action.EDIT -t image/jpeg -d content://media/external/images/media/{id} --grant-read-uri-permission -n app.tint.filters/app.tint.MainActivity')); time.sleep(8); shot('photo')
-tap('Crop'); shot('crop'); sh('input swipe 540 1700 540 1300 700'); time.sleep(1); shot('dragged_inside')
-tap('4:5'); shot('ratio'); sh('input swipe 1000 1560 700 1200 800'); time.sleep(1); shot('corner')
-tap('Rotate'); shot('rotated'); tap('Flip'); shot('flipped'); tap('Done'); time.sleep(4); shot('applied')
-tap('Cutout'); shot('cutout'); tap('Save'); time.sleep(10); shot('saved')
-print([n[0] for n in nodes()])
-f=sh('find /sdcard/Pictures /sdcard/DCIM -name "*.jpg" -newer /sdcard/Pictures/photo.jpg').split(); print(f)
+tap('Clean'); shot('clean')
+v=[n for n in nodes() if n[0] in('Paint over the white area, a little past its edges',)]; print(v)
+B=v[0][3]; T=200; W=1080; H=B-T     # rough photo box
+def P(fx,fy):                        # fraction of the photo -> screen
+    pw=min(W-52,(H-52)*3/4); ph=pw*4/3
+    return int(W/2+(fx-.5)*pw), int((T+B)/2+(fy-.5)*ph)
+def scrub(fx0,fy0,fx1,fy1,n):
+    pts=[]
+    for k in range(n+1):
+        y=fy0+(fy1-fy0)*k/n; pts+=[P(fx0 if k%2==0 else fx1,y),P(fx1 if k%2==0 else fx0,y)]
+    sh('input motionevent DOWN %d %d'%pts[0])
+    for p,q in zip(pts,pts[1:]):
+        for t in (.33,.66,1): sh('input motionevent MOVE %d %d'%(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t))
+    sh('input motionevent UP %d %d'%pts[-1])
+scrub(.2,.45,.75,.72,7); shot('painted')
+tap('Clean it'); time.sleep(4); shot('haze_cleaned')
+tap('Spots'); 
+for x,y in((500,900),(2500,700),(2700,1300)):
+    a=P(x/3072,y/4000); sh('input swipe %d %d %d %d 200'%(a[0]-3,a[1]-3,a[0]+4,a[1]+4))
+shot('spots_painted'); tap('Clean it'); time.sleep(4); shot('spots_cleaned')
+tap('Undo'); time.sleep(3); shot('undone')
+for x,y in((500,900),(2500,700),(2700,1300)):
+    a=P(x/3072,y/4000); sh('input swipe %d %d %d %d 200'%(a[0]-3,a[1]-3,a[0]+4,a[1]+4))
+tap('Clean it'); time.sleep(4)
+tap('Done'); time.sleep(8); shot('applied')
+tap('Save'); time.sleep(10); shot('saved')
+f=sh('find /sdcard/Pictures/Tint -name "*.jpg"').split(); print(f)
 if f: os.system(f'adb pull "{f[-1]}" shots/zz_saved.jpg')
+tap('New'); time.sleep(2); shot('start_again')
+sh('am force-stop app.tint.filters'); sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(6)
+sh('input tap 180 1500'); time.sleep(5); shot('reopened'); tap('Clean'); shot('clean_again'); tap('Start over'); time.sleep(3); shot('start_over')
