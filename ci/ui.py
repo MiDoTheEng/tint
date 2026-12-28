@@ -35,7 +35,7 @@ v=[n for n in nodes() if n[0] in('Paint over the white area, a little past its e
 B=v[0][3]; T=200; W=1080; H=B-T     # rough photo box
 def P(fx,fy):                        # fraction of the photo -> screen
     pw=min(W-52,(H-52)*3/4); ph=pw*4/3
-    return int(W/2+(fx-.5)*pw), int((T+B)/2+(fy-.5)*ph)
+    return int(W/2+(fx-.5)*pw), int((T+B)/2+(fy-.5)*ph)+41
 def scrub(fx0,fy0,fx1,fy1,n):
     pts=[]
     for k in range(n+1):
@@ -45,19 +45,19 @@ def scrub(fx0,fy0,fx1,fy1,n):
         for t in (.33,.66,1): sh('input motionevent MOVE %d %d'%(p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t))
     sh('input motionevent UP %d %d'%pts[-1])
 scrub(.2,.45,.75,.72,7); shot('painted')
-tap('Clean it'); time.sleep(4); shot('haze_cleaned')
+tap('✦  Clean it'); time.sleep(4); shot('haze_cleaned'); sh('input tap 1000 2137'); time.sleep(3); shot('stronger'); sh('input tap 747 2137'); time.sleep(3)
 tap('Spots'); 
 for x,y in((500,900),(2500,700),(2700,1300)):
     a=P(x/3072,y/4000); sh('input swipe %d %d %d %d 200'%(a[0]-3,a[1]-3,a[0]+4,a[1]+4))
-shot('spots_painted'); tap('Clean it'); time.sleep(4); shot('spots_cleaned')
+shot('spots_painted'); tap('✦  Clean it'); time.sleep(4); shot('spots_cleaned')
 tap('Undo'); time.sleep(3); shot('undone')
 for x,y in((500,900),(2500,700),(2700,1300)):
     a=P(x/3072,y/4000); sh('input swipe %d %d %d %d 200'%(a[0]-3,a[1]-3,a[0]+4,a[1]+4))
-tap('Clean it'); time.sleep(4)
+tap('✦  Clean it'); time.sleep(4)
 tap('Done'); time.sleep(8); shot('applied')
 tap('Save'); time.sleep(10); shot('saved')
 f=sh('find /sdcard/Pictures/Tint -name "*.jpg"').split(); print(f)
 if f: os.system(f'adb pull "{f[-1]}" shots/zz_saved.jpg')
 tap('New'); time.sleep(2); shot('start_again')
 sh('am force-stop app.tint.filters'); sh('am start -n app.tint.filters/app.tint.MainActivity'); time.sleep(6)
-sh('input tap 180 1500'); time.sleep(5); shot('reopened'); tap('Clean'); shot('clean_again'); tap('Start over'); time.sleep(3); shot('start_over')
+sh('input tap 195 1700'); time.sleep(5); shot('reopened'); tap('Clean'); shot('clean_again'); tap('Start over'); time.sleep(3); shot('start_over')
