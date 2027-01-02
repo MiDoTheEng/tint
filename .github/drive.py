@@ -34,11 +34,10 @@ try:
     print(sp.run(["adb","install","-r"]+glob.glob("app/build/outputs/apk/release/*.apk"),capture_output=True,text=True))
     sh(f"pm grant {P} android.permission.READ_MEDIA_IMAGES")
     start(P+"/app.tint.MainActivity")
-    sp.run("python3 -c \"from PIL import Image,ImageDraw;i=Image.new('RGB',(900,1200),(90,50,35));d=ImageDraw.Draw(i);[d.text((120,200+k*110),'Sample writing line %d'%k,fill=(250,235,200),font_size=54) for k in range(7)];i.save('t.jpg')\" || (pip install -q pillow; true)",shell=True)
-    sp.run(["adb","push","t.jpg","/sdcard/Pictures/t.jpg"]); sh("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/t.jpg"); time.sleep(4)
+    sh("mkdir -p /sdcard/Pictures; screencap -p /sdcard/Pictures/t.png"); sh("content call --uri content://media --method scan_volume --arg external_primary"); time.sleep(5)
     mid=re.search(r"_id=(\d+)",sh("content query --uri content://media/external/images/media --projection _id")); mid=mid.group(1) if mid else "0"
-    share=lambda act: sh(f"am start -n {P}/{act} -a android.intent.action.SEND -t image/jpeg --grant-read-uri-permission --eu android.intent.extra.STREAM content://media/external/images/media/{mid}")
+    share=lambda act: sh(f"am start -n {P}/{act} -a android.intent.action.SEND -t image/png --grant-read-uri-permission --eu android.intent.extra.STREAM content://media/external/images/media/{mid}")
 
-    shot("01-home"); swipe(); shot("02-home2"); share("app.tint.MainActivity"); time.sleep(9); shot("03-edit"); print(dump()[:3000])
+    shot("01-home"); swipe(); shot("02-home2"); sh("input swipe 540 700 540 1900 300"); tap("Canvas",3); shot("03-canvas"); back(2); sp.run(["adb","root"]); time.sleep(5); share("app.tint.MainActivity"); time.sleep(10); shot("04-edit"); back(4); shot("05-back")
 except Exception: traceback.print_exc(); shot("99-stuck")
 end(P)
