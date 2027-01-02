@@ -38,6 +38,8 @@ try:
     mid=re.search(r"_id=(\d+)",sh("content query --uri content://media/external/images/media --projection _id")); mid=mid.group(1) if mid else "0"
     share=lambda act: sh(f"am start -n {P}/{act} -a android.intent.action.SEND -t image/png --grant-read-uri-permission --eu android.intent.extra.STREAM content://media/external/images/media/{mid}")
 
-    shot("01-home"); swipe(); shot("02-home2"); sh("input swipe 540 700 540 1900 300"); tap("Canvas",3); shot("03-canvas"); back(2); sp.run(["adb","root"]); time.sleep(5); share("app.tint.MainActivity"); time.sleep(10); shot("04-edit"); back(4); shot("05-back")
+    shot("01-home"); swipe(); shot("02-home2"); sh("input swipe 540 700 540 1900 300"); tap("Canvas",3); shot("03-canvas"); back(2); sp.run(["adb","root"]); time.sleep(6)
+    D=f"/data/data/{P}/files"; own=sh(f"stat -c %u:%g /data/data/{P}").strip(); sh(f"mkdir -p {D}; cp /sdcard/Pictures/t.png {D}/t.png; chown {own} {D} {D}/t.png; restorecon -R {D}")
+    sh(f"am start -n {P}/app.tint.MainActivity -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM file://{D}/t.png"); time.sleep(12); shot("04-edit"); back(5); shot("05-back"); sh(f"am start -n {P}/app.tint.MainActivity"); time.sleep(3); shot("06-again")
 except Exception: traceback.print_exc(); shot("99-stuck")
 end(P)
