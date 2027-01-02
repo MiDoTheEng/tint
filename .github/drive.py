@@ -40,6 +40,6 @@ try:
 
     shot("01-home"); swipe(); shot("02-home2"); sh("input swipe 540 700 540 1900 300"); tap("Canvas",3); shot("03-canvas"); back(2); sp.run(["adb","root"]); time.sleep(6)
     D=f"/data/data/{P}/files"; own=sh(f"stat -c %u:%g /data/data/{P}").strip(); sh(f"mkdir -p {D}; cp /sdcard/Pictures/t.png {D}/t.png; chown {own} {D} {D}/t.png; restorecon -R {D}")
-    sh(f"am start -n {P}/app.tint.MainActivity -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM file://{D}/t.png"); time.sleep(12); shot("04-edit"); back(5); shot("05-back"); sh(f"am start -n {P}/app.tint.MainActivity"); time.sleep(3); shot("06-again")
+    sh(f"am start -n {P}/app.tint.MainActivity -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM file://{D}/t.png"); time.sleep(12); shot("04-edit"); back(5); shot("05-back"); sh(f"am start -n {P}/app.tint.MainActivity"); time.sleep(3); shot("06-again"); time.sleep(5); shot("07-again8"); time.sleep(8); shot("08-again16"); print(sh("dumpsys activity activities | grep -i resumed")); sh(f"am force-stop {P}"); sh(f"am start -n {P}/app.tint.MainActivity"); time.sleep(3); shot("09-cold3"); time.sleep(4); shot("10-cold7")
 except Exception: traceback.print_exc(); shot("99-stuck")
 end(P)
